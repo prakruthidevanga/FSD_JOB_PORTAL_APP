@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>HireHub – Job Portal</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Fraunces:wght@700;800;900&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <div class="logo" onclick="showPage('home')">Hire<span>Hub</span></div>
+  <div class="nav-links">
+    <a onclick="showPage('home')">Home</a>
+    <a onclick="showPage('jobs-page')">Jobs</a>
+    <a onclick="showPage('companies-page')">Companies</a>
+    <a id="nav-dashboard" style="display:none" onclick="gotoDashboard()">Dashboard</a>
+    <a id="nav-login" onclick="showPage('login-page')">Login</a>
+    <button class="btn-register" id="nav-register" onclick="showPage('register-page')">Register</button>
+    <button class="btn-register" id="nav-logout" style="display:none;background:#e05c5c" onclick="logout()">Logout</button>
+  </div>
+</nav>
+
+<!-- ══════════ HOME ══════════ -->
+<div id="home" class="page active">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-content">
+      <p class="hero-tag">🚀 India's #1 Job Portal for Freshers & Professionals</p>
+      <h1>Find The Job<br/>You <span class="highlight">Deserve</span></h1>
+      <p class="hero-sub">Upload your resume once. Apply to hundreds of jobs. Get hired at top companies across India.</p>
+      <div class="hero-search">
+        <div class="hs-input">
+          <span>🔍</span>
+          <input type="text" id="hero-q" placeholder="Job title, skills or company name..."/>
+        </div>
+        <button class="btn-search" onclick="heroSearch()">Search Jobs</button>
+      </div>
+      <div class="popular-tags">
+        <span class="tag-label">Popular:</span>
+        <span class="pop-tag" onclick="filterTag('Frontend')">Frontend Dev</span>
+        <span class="pop-tag" onclick="filterTag('Python')">Python</span>
+        <span class="pop-tag" onclick="filterTag('Data')">Data Analyst</span>
+        <span class="pop-tag" onclick="filterTag('Remote')">Remote</span>
+        <span class="pop-tag" onclick="filterTag('Fresher')">Fresher</span>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="hv-card">
+        <div class="hvc-header">
+          <div class="hvc-icon">TCS</div>
+          <div>
+            <p class="hvc-title">Software Engineer</p>
+            <p class="hvc-co">Tata Consultancy Services</p>
+          </div>
+          <span class="hvc-new">NEW</span>
+        </div>
+        <div class="hvc-chips">
+          <span>Java</span><span>Spring Boot</span><span>MySQL</span>
+        </div>
+        <div class="hvc-footer">
+          <span>📍 Chennai</span>
+          <span>💰 ₹4.5 LPA</span>
+        </div>
+      </div>
+      <div class="hv-stat s1">✅ 1,240 Jobs Live</div>
+      <div class="hv-stat s2">🏢 340 Companies</div>
+      <div class="hv-stat s3">🎯 8,500 Hired</div>
+    </div>
+  </div>
+
+  <!-- STATS BAR -->
+  <div class="stats-bar">
+    <div class="sb-item"><h3>1,200+</h3><p>Active Jobs</p></div>
+    <div class="sb-item"><h3>450+</h3><p>Companies</p></div>
+    <div class="sb-item"><h3>8,500+</h3><p>Hired This Month</p></div>
+    <div class="sb-item"><h3>50+</h3><p>Cities Covered</p></div>
+  </div>
+
+  <!-- CATEGORIES -->
+  <div class="home-section">
+    <div class="hs-header">
+      <div><h2>Browse by Category</h2><p>Find jobs matching your skills</p></div>
+    </div>
+    <div class="cat-grid">
+      <div class="cat-item" onclick="filterTag('Frontend')"><span>💻</span><h4>Frontend Dev</h4><p>React, Vue, Angular</p></div>
+      <div class="cat-item" onclick="filterTag('Backend')"><span>⚙️</span><h4>Backend Dev</h4><p>Node.js, Java, Python</p></div>
+      <div class="cat-item" onclick="filterTag('Data')"><span>📊</span><h4>Data & Analytics</h4><p>SQL, Python, Power BI</p></div>
+      <div class="cat-item" onclick="filterTag('Design')"><span>🎨</span><h4>UI/UX Design</h4><p>Figma, Adobe XD</p></div>
+      <div class="cat-item" onclick="filterTag('Mobile')"><span>📱</span><h4>Mobile Dev</h4><p>Flutter, React Native</p></div>
+      <div class="cat-item" onclick="filterTag('DevOps')"><span>☁️</span><h4>Cloud & DevOps</h4><p>AWS, Docker, K8s</p></div>
+      <div class="cat-item" onclick="filterTag('Testing')"><span>🧪</span><h4>QA & Testing</h4><p>Selenium, JIRA</p></div>
+      <div class="cat-item" onclick="filterTag('AI')"><span>🤖</span><h4>AI & ML</h4><p>TensorFlow, PyTorch</p></div>
+    </div>
+  </div>
+
+  <!-- FEATURED JOBS -->
+  <div class="home-section">
+    <div class="hs-header">
+      <div><h2>Featured Jobs</h2><p>Hand-picked opportunities for you</p></div>
+      <a class="see-all" onclick="showPage('jobs-page');renderJobs()">View All Jobs →</a>
+    </div>
+    <div id="home-jobs" class="jobs-grid"></div>
+  </div>
+
+  <!-- TOP COMPANIES -->
+  <div class="home-section">
+    <div class="hs-header">
+      <div><h2>Top Companies Hiring</h2><p>Work at India's best companies</p></div>
+      <a class="see-all" onclick="showPage('companies-page');renderCompanies()">View All →</a>
+    </div>
+    <div id="home-companies" class="co-grid"></div>
+  </div>
+
+  <!-- HOW IT WORKS -->
+  <div class="home-section hiw">
+    <h2>How HireHub Works</h2>
+    <p class="hiw-sub">Get your dream job in 3 simple steps</p>
+    <div class="hiw-steps">
+      <div class="hiw-step">
+        <div class="hiw-num">01</div>
+        <h4>Create Profile & Upload Resume</h4>
+        <p>Register with your details, skills and upload your resume PDF</p>
+      </div>
+      <div class="hiw-arrow">→</div>
+      <div class="hiw-step">
+        <div class="hiw-num">02</div>
+        <h4>Browse & Discover Jobs</h4>
+        <p>Search hundreds of jobs by title, skills, location or company</p>
+      </div>
+      <div class="hiw-arrow">→</div>
+      <div class="hiw-step">
+        <div class="hiw-num">03</div>
+        <h4>Apply & Get Hired</h4>
+        <p>Apply with one click, track your applications and get hired</p>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ══════════ JOBS PAGE ══════════ -->
+<div id="jobs-page" class="page">
+  <div class="page-layout">
+    <!-- Sidebar -->
+    <div class="sidebar">
+      <h3>Filter Jobs</h3>
+      <div class="filter-block">
+        <label class="filter-label">Job Type</label>
+        <div class="filter-opts">
+          <label><input type="checkbox" value="Full Time" onchange="renderJobs()"/> Full Time</label>
+          <label><input type="checkbox" value="Part Time" onchange="renderJobs()"/> Part Time</label>
+          <label><input type="checkbox" value="Remote" onchange="renderJobs()"/> Remote</label>
+          <label><input type="checkbox" value="Internship" onchange="renderJobs()"/> Internship</label>
+        </div>
+      </div>
+      <div class="filter-block">
+        <label class="filter-label">Experience</label>
+        <div class="filter-opts">
+          <label><input type="checkbox" value="Fresher" onchange="renderJobs()"/> Fresher</label>
+          <label><input type="checkbox" value="1-3" onchange="renderJobs()"/> 1–3 Years</label>
+          <label><input type="checkbox" value="3-5" onchange="renderJobs()"/> 3–5 Years</label>
+          <label><input type="checkbox" value="5+" onchange="renderJobs()"/> 5+ Years</label>
+        </div>
+      </div>
+      <div class="filter-block">
+        <label class="filter-label">Location</label>
+        <div class="filter-opts">
+          <label><input type="checkbox" value="Bangalore" onchange="renderJobs()"/> Bangalore</label>
+          <label><input type="checkbox" value="Mumbai" onchange="renderJobs()"/> Mumbai</label>
+          <label><input type="checkbox" value="Hyderabad" onchange="renderJobs()"/> Hyderabad</label>
+          <label><input type="checkbox" value="Chennai" onchange="renderJobs()"/> Chennai</label>
+          <label><input type="checkbox" value="Remote" onchange="renderJobs()"/> Remote</label>
+        </div>
+      </div>
+      <button class="btn-clear" onclick="clearFilters()">Clear All Filters</button>
+    </div>
+    <!-- Main -->
+    <div class="main-content">
+      <div class="jobs-toolbar">
+        <div>
+          <h2>All Jobs</h2>
+          <p id="jobs-count" class="count-text"></p>
+        </div>
+        <input type="text" id="job-search" class="search-input" placeholder="🔍 Search jobs..." oninput="renderJobs()"/>
+      </div>
+      <div id="jobs-container" class="jobs-grid"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ COMPANIES PAGE ══════════ -->
+<div id="companies-page" class="page">
+  <div class="page-hero">
+    <h2>Top Companies Hiring Now</h2>
+    <p>Explore company profiles, culture and open positions</p>
+    <input type="text" id="co-search" class="search-input wide" placeholder="🔍 Search companies..." oninput="renderCompanies()"/>
+  </div>
+  <div class="container">
+    <div id="companies-container" class="co-detail-grid"></div>
+  </div>
+</div>
+
+<!-- ══════════ REGISTER ══════════ -->
+<div id="register-page" class="page">
+  <div class="auth-wrap">
+    <div class="auth-box">
+      <h2>Create Account</h2>
+      <p class="auth-sub">Join as Job Seeker or Employer</p>
+      <div class="role-toggle">
+        <button id="btn-seeker" class="role-btn active" onclick="setRole('seeker')">👤 Job Seeker</button>
+        <button id="btn-employer" class="role-btn" onclick="setRole('employer')">🏢 Employer</button>
+      </div>
+
+      <!-- Common -->
+      <div class="fg"><label>Full Name *</label><input id="r-name" type="text" placeholder="Your full name"/></div>
+      <div class="fg"><label>Email *</label><input id="r-email" type="email" placeholder="you@example.com"/></div>
+      <div class="fg"><label>Password *</label><input id="r-pass" type="password" placeholder="Min 6 characters"/></div>
+
+      <!-- Seeker -->
+      <div id="seeker-extra">
+        <div class="fg"><label>Skills (comma separated) *</label><input id="r-skills" type="text" placeholder="HTML, CSS, JavaScript, React"/></div>
+        <div class="fg"><label>Location</label><input id="r-loc" type="text" placeholder="Bangalore, Karnataka"/></div>
+        <div class="fg">
+          <label>Upload Resume (PDF) *</label>
+          <div class="upload-box" onclick="document.getElementById('r-resume').click()">
+            <div class="upload-icon">📄</div>
+            <p id="upload-text">Click to upload your resume</p>
+            <p class="upload-hint">Supports PDF format only</p>
+            <input type="file" id="r-resume" accept=".pdf" style="display:none" onchange="onResumeChange()"/>
+          </div>
+        </div>
+      </div>
+
+      <!-- Employer -->
+      <div id="employer-extra" style="display:none">
+        <div class="fg"><label>Company Name *</label><input id="r-company" type="text" placeholder="e.g. Infosys Ltd"/></div>
+        <div class="fg"><label>Industry *</label>
+          <select id="r-industry">
+            <option value="">Select industry</option>
+            <option>Information Technology</option>
+            <option>Finance & Banking</option>
+            <option>Healthcare</option>
+            <option>E-Commerce</option>
+            <option>Education & EdTech</option>
+            <option>Manufacturing</option>
+            <option>Consulting</option>
+            <option>Startup</option>
+          </select>
+        </div>
+        <div class="fg"><label>Company Size</label>
+          <select id="r-size">
+            <option value="">Select size</option>
+            <option>1–50 employees</option>
+            <option>51–200 employees</option>
+            <option>201–1000 employees</option>
+            <option>1000+ employees</option>
+          </select>
+        </div>
+        <div class="fg"><label>Company Location</label><input id="r-cloc" type="text" placeholder="Bangalore, Karnataka"/></div>
+        <div class="fg"><label>Website</label><input id="r-web" type="text" placeholder="https://company.com"/></div>
+        <div class="fg"><label>About Company *</label><textarea id="r-desc" rows="3" placeholder="Describe your company, culture and work environment..."></textarea></div>
+      </div>
+
+      <button class="btn-submit" onclick="register()">Create Account</button>
+      <p class="auth-switch">Already have an account? <a onclick="showPage('login-page')">Login here</a></p>
+      <div id="r-msg" class="msg-box"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ LOGIN ══════════ -->
+<div id="login-page" class="page">
+  <div class="auth-wrap">
+    <div class="auth-box">
+      <h2>Welcome Back!</h2>
+      <p class="auth-sub">Login to your HireHub account</p>
+      <div class="fg"><label>Email</label><input id="l-email" type="email" placeholder="you@example.com"/></div>
+      <div class="fg"><label>Password</label><input id="l-pass" type="password" placeholder="Your password"/></div>
+      <button class="btn-submit" onclick="login()">Login</button>
+      <p class="auth-switch">New user? <a onclick="showPage('register-page')">Register here</a></p>
+      <div class="demo-accounts">
+        <p>Demo accounts:</p>
+        <p>Admin: <strong>admin@hirehub.com</strong> / <strong>admin123</strong></p>
+      </div>
+      <div id="l-msg" class="msg-box"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ SEEKER DASHBOARD ══════════ -->
+<div id="seeker-dash" class="page">
+  <div class="dash-wrap">
+    <div class="dash-profile-card">
+      <div class="dp-avatar" id="s-avatar">P</div>
+      <div class="dp-info">
+        <h2 id="s-name"></h2>
+        <p id="s-role-text"></p>
+        <div id="s-skills-display" class="skill-tags"></div>
+      </div>
+    </div>
+    <div class="dash-tabs">
+      <button class="dtab active" onclick="dTab(this,'s-applications')">📋 My Applications</button>
+      <button class="dtab" onclick="dTab(this,'s-profile')">👤 My Profile</button>
+      <button class="dtab" onclick="dTab(this,'s-resume')">📄 My Resume</button>
+    </div>
+    <div id="s-applications" class="dtab-content active">
+      <h3>My Job Applications</h3>
+      <div id="s-apps-list"></div>
+    </div>
+    <div id="s-profile" class="dtab-content">
+      <h3>My Profile</h3>
+      <div id="s-profile-content"></div>
+    </div>
+    <div id="s-resume" class="dtab-content">
+      <h3>My Resume</h3>
+      <div id="s-resume-content"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ EMPLOYER DASHBOARD ══════════ -->
+<div id="employer-dash" class="page">
+  <div class="dash-wrap">
+    <div class="dash-profile-card emp-card">
+      <div class="dp-avatar emp-av" id="e-avatar">E</div>
+      <div class="dp-info">
+        <h2 id="e-name"></h2>
+        <p id="e-industry"></p>
+        <p id="e-location" style="color:var(--muted);font-size:.85rem"></p>
+      </div>
+    </div>
+    <div class="dash-tabs">
+      <button class="dtab active" onclick="dTab(this,'e-postjob')">➕ Post Job</button>
+      <button class="dtab" onclick="dTab(this,'e-listings');loadMyJobs()">📋 My Listings</button>
+      <button class="dtab" onclick="dTab(this,'e-company')">🏢 Company Profile</button>
+    </div>
+    <div id="e-postjob" class="dtab-content active">
+      <h3>Post a New Job</h3>
+      <div class="post-form">
+        <div class="pf-row">
+          <div class="fg"><label>Job Title *</label><input id="p-title" type="text" placeholder="e.g. Frontend Developer"/></div>
+          <div class="fg"><label>Job Type *</label>
+            <select id="p-type"><option>Full Time</option><option>Part Time</option><option>Remote</option><option>Internship</option></select>
+          </div>
+        </div>
+        <div class="pf-row">
+          <div class="fg"><label>Location *</label><input id="p-loc" type="text" placeholder="e.g. Bangalore / Remote"/></div>
+          <div class="fg"><label>Salary (₹/year or month)</label><input id="p-sal" type="text" placeholder="e.g. 35000/month or 4.5 LPA"/></div>
+        </div>
+        <div class="pf-row">
+          <div class="fg"><label>Experience Required</label>
+            <select id="p-exp"><option>Fresher</option><option>1-3 years</option><option>3-5 years</option><option>5+ years</option></select>
+          </div>
+          <div class="fg"><label>Number of Openings</label><input id="p-open" type="number" placeholder="e.g. 5" min="1"/></div>
+        </div>
+        <div class="fg"><label>Skills Required *</label><input id="p-skills" type="text" placeholder="HTML, CSS, JavaScript, React, Node.js"/></div>
+        <div class="fg"><label>Job Description *</label><textarea id="p-desc" rows="5" placeholder="Describe the role, responsibilities, requirements and benefits..."></textarea></div>
+        <div class="pf-row">
+          <div class="fg"><label>Last Date to Apply</label><input id="p-deadline" type="date"/></div>
+          <div class="fg"><label>Work Mode</label>
+            <select id="p-mode"><option>On-site</option><option>Remote</option><option>Hybrid</option></select>
+          </div>
+        </div>
+        <button class="btn-submit" onclick="postJob()">🚀 Post This Job</button>
+        <div id="p-msg" class="msg-box"></div>
+      </div>
+    </div>
+    <div id="e-listings" class="dtab-content">
+      <h3>My Job Listings</h3>
+      <div id="e-jobs-list"></div>
+    </div>
+    <div id="e-company" class="dtab-content">
+      <h3>Company Profile</h3>
+      <div id="e-company-content"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ ADMIN DASHBOARD ══════════ -->
+<div id="admin-dash" class="page">
+  <div class="dash-wrap">
+    <h2>⚙️ Admin Panel</h2>
+    <div class="admin-stats" id="admin-stats-row"></div>
+    <div class="dash-tabs">
+      <button class="dtab active" onclick="dTab(this,'a-users')">👥 Users</button>
+      <button class="dtab" onclick="dTab(this,'a-jobs')">💼 Jobs</button>
+      <button class="dtab" onclick="dTab(this,'a-apps')">📋 Applications</button>
+    </div>
+    <div id="a-users" class="dtab-content active"><div id="a-users-list"></div></div>
+    <div id="a-jobs" class="dtab-content"><div id="a-jobs-list"></div></div>
+    <div id="a-apps" class="dtab-content"><div id="a-apps-list"></div></div>
+  </div>
+</div>
+
+<!-- ══════════ JOB DETAIL MODAL ══════════ -->
+<div id="job-modal" class="modal-overlay hidden" onclick="closeModals()">
+  <div class="modal-card big" onclick="event.stopPropagation()">
+    <button class="modal-close" onclick="closeModals()">✕</button>
+    <div id="job-modal-body"></div>
+  </div>
+</div>
+
+<!-- ══════════ APPLY MODAL ══════════ -->
+<div id="apply-modal" class="modal-overlay hidden" onclick="closeModals()">
+  <div class="modal-card" onclick="event.stopPropagation()">
+    <button class="modal-close" onclick="closeModals()">✕</button>
+    <h3>Apply for Job</h3>
+    <p id="apply-job-name" class="modal-sub"></p>
+    <div id="apply-resume-info" class="resume-info-box"></div>
+    <div class="fg"><label>Cover Letter (Optional)</label>
+      <textarea id="apply-cover" rows="4" placeholder="Tell the employer why you're the perfect fit for this role..."></textarea>
+    </div>
+    <button class="btn-submit" onclick="submitApplication()">Submit Application</button>
+    <div id="apply-msg" class="msg-box"></div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
